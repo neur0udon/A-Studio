@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>AStudio.DeskProgram</StartupObject>
+    <AssemblyName>AStudio.Desk</AssemblyName>
+    <Version>9.3.0-fix5</Version>
+    <AssemblyVersion>9.3.0.5</AssemblyVersion>
+    <FileVersion>9.3.0.5</FileVersion>
+    <InformationalVersion>R9.3.fix5</InformationalVersion>
+    <Product>A Studio 110 R9.3.fix5</Product>
+    <RootNamespace>AStudio</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <RuntimeFrameworkVersion>10.0.12</RuntimeFrameworkVersion>
+    <DisableTransitiveFrameworkReferenceDownloads>true</DisableTransitiveFrameworkReferenceDownloads>
+    <DebugType>none</DebugType>
+    <UseAppHost>true</UseAppHost>
+    <Deterministic>true</Deterministic>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <NuGetAudit>false</NuGetAudit>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Desk\**\*.cs;A04\**\*.cs;Kernel\**\*.cs;Generated\*.cs"/>
+    <Reference Include="Refs\*.dll" Private="true"/>
+    <EmbeddedResource Include="Desk\Fonts\NotoSans-Regular.ttf" WithCulture="false" LogicalName="AStudio.NotoSans-Regular.ttf"/>
+    <EmbeddedResource Include="Desk\Fonts\OFL.txt" WithCulture="false" LogicalName="AStudio.NotoSans-OFL.txt"/>
+    <!-- Historical journal imports may cite a fixed origin by hash instead of carrying one. -->
+    <EmbeddedResource Include="Origins\*.mgxc" WithCulture="false" LogicalName="AStudio.Origin.%(Filename)"/>
+  </ItemGroup>
+  <Target Name="MakeRootLauncher" AfterTargets="Build">
+    <CreateAppHost AppHostSourcePath="$(AppHostSourcePath)"
+                   AppHostDestinationPath="$(TargetDir)A Studio.exe"
+                   AppBinaryName="Release\MVP-A-work\a-studio-04\runs\desk\tools\$(TargetFileName)"
+                   IntermediateAssembly="@(IntermediateAssembly->'%(FullPath)')"
+                   WindowsGraphicalUserInterface="true" />
+  </Target>
+</Project>

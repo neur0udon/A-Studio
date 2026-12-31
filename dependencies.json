@@ -1,0 +1,112 @@
+{
+  "Avalonia.Skia.dll": [
+    "avalonia.skia/11.3.9/avalonia.skia.11.3.9.nupkg",
+    "lib/net8.0/Avalonia.Skia.dll",
+    "2d762551ca0264d1f61abbb6448c8b31a1d6fa7251a2d4901ab84a4bc2f1de0c"
+  ],
+  "Avalonia.Themes.Fluent.dll": [
+    "avalonia.themes.fluent/11.3.9/avalonia.themes.fluent.11.3.9.nupkg",
+    "lib/net8.0/Avalonia.Themes.Fluent.dll",
+    "5584b5ee27fcc8c7131e1d0a7b7f33784e30de11a74eb5922a6b859399ca3154"
+  ],
+  "Avalonia.Win32.dll": [
+    "avalonia.win32/11.3.9/avalonia.win32.11.3.9.nupkg",
+    "lib/net8.0/Avalonia.Win32.dll",
+    "de19a57a6e61b108ee5a65f84fa370af3a1693602c279a0df64f99cd971384f1"
+  ],
+  "Avalonia.Win32.Automation.dll": [
+    "avalonia.win32/11.3.9/avalonia.win32.11.3.9.nupkg",
+    "lib/net8.0/Avalonia.Win32.Automation.dll",
+    "c85c991b8a82ead458c6d9d14bc56864d3a3406ef36bc43872fcdc340a89b0de"
+  ],
+  "SkiaSharp.dll": [
+    "skiasharp/2.88.9/skiasharp.2.88.9.nupkg",
+    "lib/net6.0/SkiaSharp.dll",
+    "17ee1284313749f73a5cf5f309318d831741a8d6d397c998c5fc6485843c28bb"
+  ],
+  "Avalonia.dll": [
+    "avalonia/11.3.9/avalonia.11.3.9.nupkg",
+    "lib/net8.0/Avalonia.dll",
+    "77b91392ed11d3f8debc0b3534d5539b312b04937197d35e616e54b3f12ec586"
+  ],
+  "Avalonia.Base.dll": [
+    "avalonia/11.3.9/avalonia.11.3.9.nupkg",
+    "lib/net8.0/Avalonia.Base.dll",
+    "d453ec090ab58d2a6bc85e84738c6c96f8a9e94789c31fd94a9a071d5314dd0b"
+  ],
+  "Avalonia.Controls.dll": [
+    "avalonia/11.3.9/avalonia.11.3.9.nupkg",
+    "lib/net8.0/Avalonia.Controls.dll",
+    "5a3c6b28669a259e8928a1b8d68b64b93c97bd836e094136cef0f2ceb03be3e8"
+  ],
+  "Avalonia.DesignerSupport.dll": [
+    "avalonia/11.3.9/avalonia.11.3.9.nupkg",
+    "lib/net8.0/Avalonia.DesignerSupport.dll",
+    "ca34c23e6ec7188969146933e8784fbf587699b370580d529dcefa77e967e856"
+  ],
+  "Avalonia.Dialogs.dll": [
+    "avalonia/11.3.9/avalonia.11.3.9.nupkg",
+    "lib/net8.0/Avalonia.Dialogs.dll",
+    "d10c42d721d6c0887b7d978c6c69f348eb915ce7a4c1b87ab415d1ecf7098e91"
+  ],
+  "Avalonia.Metal.dll": [
+    "avalonia/11.3.9/avalonia.11.3.9.nupkg",
+    "lib/net8.0/Avalonia.Metal.dll",
+    "7d621e9fb06a90aa343f6bf31e0364b0e31a64cbc7982df3dde7b8689808b609"
+  ],
+  "Avalonia.MicroCom.dll": [
+    "avalonia/11.3.9/avalonia.11.3.9.nupkg",
+    "lib/netstandard2.0/Avalonia.MicroCom.dll",
+    "85e6403f358955d9600f9006ab62c746c6d68e63abfe46bea936e88a47b4d746"
+  ],
+  "Avalonia.OpenGL.dll": [
+    "avalonia/11.3.9/avalonia.11.3.9.nupkg",
+    "lib/net8.0/Avalonia.OpenGL.dll",
+    "57285ee1ff2aba45edfd2395ecb53a4c2a18ff2c162463ebfa686d84ae8843db"
+  ],
+  "Avalonia.Vulkan.dll": [
+    "avalonia/11.3.9/avalonia.11.3.9.nupkg",
+    "lib/net8.0/Avalonia.Vulkan.dll",
+    "8595609e263e114d264d078d151e7e11c3f2d98e275eca832b94a72ddcf02067"
+  ],
+  "Avalonia.Markup.Xaml.dll": [
+    "avalonia/11.3.9/avalonia.11.3.9.nupkg",
+    "lib/net8.0/Avalonia.Markup.Xaml.dll",
+    "c29f9c3b59c4ff46819d92f27d59a5c5c6416a23d1dd8965520d4d64e6c41c66"
+  ],
+  "Avalonia.Markup.dll": [
+    "avalonia/11.3.9/avalonia.11.3.9.nupkg",
+    "lib/net8.0/Avalonia.Markup.dll",
+    "3fc39fc8eb4ca67c9f7e47136cbf0ab78915761f767dc207c3377f6899bff551"
+  ],
+  "av_libglesv2.dll": [
+    "avalonia.angle.windows.natives/2.1.25547.20250602/avalonia.angle.windows.natives.2.1.25547.20250602.nupkg",
+    "runtimes/win-x64/native/av_libglesv2.dll",
+    "9b203e40323b49dad29546a52b8b67d200bba8ff4cab9709a79cede23ba847d4"
+  ],
+  "Avalonia.Remote.Protocol.dll": [
+    "avalonia.remote.protocol/11.3.9/avalonia.remote.protocol.11.3.9.nupkg",
+    "lib/net8.0/Avalonia.Remote.Protocol.dll",
+    "faf7ffaddbcf5389de76b02df4b0373e759d19e2123e6400130801135596683b"
+  ],
+  "HarfBuzzSharp.dll": [
+    "harfbuzzsharp/8.3.1.1/harfbuzzsharp.8.3.1.1.nupkg",
+    "lib/net8.0/HarfBuzzSharp.dll",
+    "951fdc1c6db0bad84ae9329297dec0fcd38e1105ee477479ec66b8900e2f3bb5"
+  ],
+  "libHarfBuzzSharp.dll": [
+    "harfbuzzsharp.nativeassets.win32/8.3.1.1/harfbuzzsharp.nativeassets.win32.8.3.1.1.nupkg",
+    "runtimes/win-x64/native/libHarfBuzzSharp.dll",
+    "eb76238c9e8e41d44b5a5b18167c4c5b39ca5db4277af5dbe92d730f0fc14a7d"
+  ],
+  "MicroCom.Runtime.dll": [
+    "microcom.runtime/0.11.0/microcom.runtime.0.11.0.nupkg",
+    "lib/net5.0/MicroCom.Runtime.dll",
+    "59839e18e46b06ab23b633944ae3c3b552a300c5da389da870dfa980bcef93c1"
+  ],
+  "libSkiaSharp.dll": [
+    "skiasharp.nativeassets.win32/2.88.9/skiasharp.nativeassets.win32.2.88.9.nupkg",
+    "runtimes/win-x64/native/libSkiaSharp.dll",
+    "9a0d95e8caaa852c70d085af6a40a744242172ad9ea3fd6bc7599875a8a1dbcd"
+  ]
+}
