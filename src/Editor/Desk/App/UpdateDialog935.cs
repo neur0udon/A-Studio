@@ -143,7 +143,7 @@ internal sealed partial class DesktopWindow
             headline.Text=title;headline.Foreground=error?Amber:Mint;summary.Text=info;detail.Text=note;
         }
         void Display(string source){
-            location.Text=source==UpdateKit.Online?"更新来源   GitHub  ·  speedLucky/A-Studio":source;ToolTip.SetTip(location,source);
+            location.Text=source==UpdateKit.Online?"更新来源   GitHub  ·  neur0udon/A-Studio":source;ToolTip.SetTip(location,source);
         }
         void RefreshButtons(){
             bool busy=work!=null||picking;

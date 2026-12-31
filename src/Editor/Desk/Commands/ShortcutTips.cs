@@ -4,7 +4,7 @@ using System.Collections.Immutable;
 namespace AStudio;
 
 internal static class DeskIdentity {
-    internal const string Name="A Studio 110 R9.3.fix5";
+    internal const string Name="A Studio 110 R9.3.fix6";
 }
 
 internal static partial class DeskCommands {

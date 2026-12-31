@@ -40,37 +40,52 @@ internal static class ManualUpdate935
         f.Dispose();
         throw new InvalidDataException("文件过大或为空，请重新选择。");
     }
-    internal const string Online="https://github.com/speedLucky/A-Studio/releases/latest/download/";
+    internal const string RepositoryId="1519864951";
+    internal const string Online="https://github.com/neur0udon/A-Studio/releases/latest/download/";
+    const string OnlineApi="https://api.github.com/repositories/"+RepositoryId+"/releases/latest";
     static readonly HttpClient Http=new(new HttpClientHandler{
         AllowAutoRedirect=false,UseCookies=false,UseDefaultCredentials=false
     }){Timeout=Timeout.InfiniteTimeSpan};
-    // Only the binary release feed. Never send paths, chart data, account details or auth headers.
-    static HttpResponseMessage Download(string url,CancellationToken token){
+    sealed class HttpStatusException(int code):IOException($"GitHub 返回 HTTP {code}。请稍后再试，或选择本地更新包。"){
+        internal int Code=>code;
+    }
+    static bool IsOnlineUrl(string value)=>value.StartsWith("https://github.com/",StringComparison.Ordinal);
+    static bool IsAssetHost(string host)=>host is "release-assets.githubusercontent.com"
+        or "objects.githubusercontent.com" or "github-releases.githubusercontent.com";
+    static bool HasRepositoryId(Uri address)=>
+        address.AbsolutePath.Split('/',StringSplitOptions.RemoveEmptyEntries).Contains(RepositoryId,StringComparer.Ordinal);
+    // Only the binary release feed and its immutable repository-ID index.
+    // Never send paths, chart data, account details or auth headers.
+    static HttpResponseMessage Download(string url,bool api,CancellationToken token){
         var address=new Uri(url);
         for(int step=0;step<5;step++){
             Require(address.IsAbsoluteUri&&address.Scheme==Uri.UriSchemeHttps&&address.IsDefaultPort&&
-                address.UserInfo.Length==0&&address.Host is "github.com" or "release-assets.githubusercontent.com"
-                    or "objects.githubusercontent.com" or "github-releases.githubusercontent.com",
+                address.UserInfo.Length==0&&(api?address.Host=="api.github.com":address.Host=="github.com"||IsAssetHost(address.Host)),
                 "更新地址跳转到了不受支持的站点。");
             using var request=new HttpRequestMessage(HttpMethod.Get,address);
             request.Headers.UserAgent.ParseAdd("A-Studio/110");
+            if(api)request.Headers.Accept.ParseAdd("application/vnd.github+json");
             request.Headers.CacheControl=new(){NoCache=true};
             var reply=Http.Send(request,HttpCompletionOption.ResponseHeadersRead,token);
-            if(reply.StatusCode==System.Net.HttpStatusCode.OK)return reply;
+            if(reply.StatusCode==System.Net.HttpStatusCode.OK){
+                if(api||IsAssetHost(address.Host)&&HasRepositoryId(address))return reply;
+                reply.Dispose();
+                throw new InvalidDataException("更新源的仓库 ID 校验未通过。");
+            }
             using(reply){
                 if((int)reply.StatusCode is 301 or 302 or 303 or 307 or 308&&reply.Headers.Location is {} location){
                     address=new Uri(address,location);continue;
                 }
-                throw new IOException($"GitHub 返回 HTTP {(int)reply.StatusCode}。请稍后再试，或选择本地更新包。");
+                throw new HttpStatusException((int)reply.StatusCode);
             }
         }
         throw new IOException("更新地址重定向次数过多。");
     }
-    static void Fetch(string url,Stream target,long limit,CancellationToken token){
+    static void Fetch(string url,Stream target,long limit,bool api,CancellationToken token){
         using var timeout=CancellationTokenSource.CreateLinkedTokenSource(token);
-        timeout.CancelAfter(TimeSpan.FromSeconds(limit<=16384?18:300));
+        timeout.CancelAfter(TimeSpan.FromSeconds(limit<=262144?18:300));
         try{
-            using var reply=Download(url,timeout.Token);
+            using var reply=Download(url,api,timeout.Token);
             Require(reply.Content.Headers.ContentLength is not long count||count>0&&count<=limit,"下载大小超出限制。");
             using var input=reply.Content.ReadAsStream(timeout.Token);
             byte[] buffer=new byte[65536];
@@ -88,10 +103,7 @@ internal static class ManualUpdate935
             throw new IOException("无法连接 GitHub，请检查网络或选择本地更新包。",e);
         }
     }
-    static Package Manifest(string file,CancellationToken token){
-        bool online=file==Online;
-        using Stream f=online?new MemoryStream():Open(file,16384);
-        if(online)Fetch(Online+"latest.json",f,16384,token);
+    static Package ParseManifest(Stream f,Func<string,string> zipOf){
         using var doc=JsonDocument.Parse(f,JsonOptions);
         var m=doc.RootElement;
         Require(m.GetProperty("schema").GetInt32()==1&&Text(m,"product")=="A Studio"&&
@@ -103,7 +115,38 @@ internal static class ManualUpdate935
         string name=Text(m,"package");
         Require(version.ToString()==Text(m,"version")&&name==$"A110-{display}-Clean-win-x64.zip"&&size is >0 and <=MaxZip,
             "清单中的版本、包名或大小不匹配。");
-        return new(online?Online+name:Path.Combine(Path.GetDirectoryName(file)!,name),display,version,size,Sha(Text(m,"sha256")),true);
+        return new(zipOf(name),display,version,size,Sha(Text(m,"sha256")),true);
+    }
+    static Package ManifestByRepositoryId(CancellationToken token){
+        using var index=new MemoryStream();
+        Fetch(OnlineApi,index,262144,true,token);
+        using var doc=JsonDocument.Parse(index,JsonOptions);
+        var assets=new Dictionary<string,string>(StringComparer.Ordinal);
+        foreach(var item in doc.RootElement.GetProperty("assets").EnumerateArray()){
+            string name=Text(item,"name"),url=Text(item,"browser_download_url");
+            if(name.Length>0&&IsOnlineUrl(url))assets[name]=url;
+        }
+        if(!assets.TryGetValue("latest.json",out string? manifestUrl))
+            throw new InvalidDataException("发布页缺少 latest.json。");
+        using var manifest=new MemoryStream();
+        Fetch(manifestUrl,manifest,16384,false,token);
+        return ParseManifest(manifest,name=>assets.TryGetValue(name,out string? zipUrl)
+            ?zipUrl:throw new InvalidDataException("发布页缺少对应的纯净 ZIP。"));
+    }
+    static Package OnlineManifest(CancellationToken token){
+        try{
+            using var direct=new MemoryStream();
+            Fetch(Online+"latest.json",direct,16384,false,token);
+            return ParseManifest(direct,name=>Online+name);
+        }catch(Exception primary)when(!token.IsCancellationRequested&&
+            (primary is InvalidDataException||primary is HttpStatusException s&&s.Code is 404 or 410)){
+            return ManifestByRepositoryId(token);
+        }
+    }
+    static Package Manifest(string file,CancellationToken token){
+        if(file==Online)return OnlineManifest(token);
+        using var f=Open(file,16384);
+        return ParseManifest(f,name=>Path.Combine(Path.GetDirectoryName(file)!,name));
     }
     static string CopyAndHash(Stream input,Stream? output,long expected,CancellationToken token){
         using var h=IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
@@ -259,7 +302,7 @@ internal static class ManualUpdate935
         string parent=Directory.GetParent(root)?.FullName??throw new IOException("请将程序放在本地可写的文件夹中。");
         string destination=Destination(root,package);
         if(Path.Exists(destination))throw new IOException("目标文件夹已存在，未覆盖。"+destination);
-        bool online=package.ZipPath.StartsWith(Online,StringComparison.Ordinal);
+        bool online=IsOnlineUrl(package.ZipPath);
         if(online||package.FromManifest){
             string index=online?Online:Path.Combine(Path.GetDirectoryName(package.ZipPath)!,"latest.json");
             if(Manifest(index,token)!=package)throw new IOException("更新清单已变化，请重新检查。");
@@ -275,7 +318,7 @@ internal static class ManualUpdate935
                 FileShare.None,81920,FileOptions.DeleteOnClose)){
                 string digest;
                 if(online){
-                    Fetch(package.ZipPath,cache,package.Size,token);
+                    Fetch(package.ZipPath,cache,package.Size,false,token);
                     digest=CopyAndHash(cache,null,package.Size,token);
                 }else{
                     using var source=Open(package.ZipPath,MaxZip);

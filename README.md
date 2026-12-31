@@ -2,7 +2,7 @@
 
 Windows x64 谱面编辑器。支持 3D 预览、音频对位、长键和 AIR 编辑、工程读写与谱面导出。
 
-[下载最新版](https://github.com/speedLucky/A-Studio/releases/latest) · [使用说明](readme.txt) · [许可证](LICENSE)
+[下载最新版](https://github.com/neur0udon/A-Studio/releases/latest) · [使用说明](readme.txt) · [许可证](LICENSE)
 
 ## 首次使用
 
@@ -37,7 +37,7 @@ python -B .\build.py
 - `src/Editor/Origins` 内的三个小型自制测试模板用于读取旧工程。
 - `dependencies.json` 记录依赖来源、包内路径和校验值。
 
-发布新版本时，保持项目版本、DeskIdentity 和说明一致。用对应源码提交创建正式 Release，先在草稿中上传同一次构建的 ZIP 与 `latest.json`，核对后发布为 Latest。不要上传运行过的工作目录。分支项目在自行发布前请更换 ManualUpdate935.cs 中的更新源及界面中的仓库标识。
+发布新版本时，保持项目版本、DeskIdentity 和说明一致。用对应源码提交创建正式 Release，先在草稿中上传同一次构建的 ZIP 与 `latest.json`，核对后发布为 Latest。不要上传运行过的工作目录。分支项目在自行发布前请更换 ManualUpdate935.cs 中的更新源、仓库 ID 及界面中的仓库标识。
 
 ## 许可
 

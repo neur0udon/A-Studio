@@ -1,4 +1,4 @@
-A Studio 110 R9.3.fix5  |  初始化版  |  Windows 10 / 11 x64
+A Studio 110 R9.3.fix6  |  初始化版  |  Windows 10 / 11 x64
 
 首次使用
   1. 把整个 ZIP 解压到本机可写的新文件夹，例如 D:\AStudio。
@@ -111,7 +111,7 @@ A Studio 110 R9.3.fix5  |  初始化版  |  Windows 10 / 11 x64
   要给 Margrete 使用，点「互通 → 导出互通副本」，在 exports 中取出 .mgxc。
 
   如需完整备份，关闭编辑器后复制整个解压目录。请把新版本解压到另一个空文件夹。
-  分享空白版本时，请直接发送本次下载的 R9.3.fix5 ZIP。运行过的文件夹可能包含个人谱面和音乐。
+  分享空白版本时，请直接发送本次下载的 R9.3.fix6 ZIP。运行过的文件夹可能包含个人谱面和音乐。
 
 Margrete 互通
   点击检查项的时间可以回到谱面对照。本次打开编辑器期间，每张谱分别记住
@@ -147,7 +147,7 @@ HDD 自制曲包（可选）
 
 手动更新
   1. 确认已保存当前工程。仅留本机的稿件请先按 F8 导出 .astudio，保存到程序文件夹之外。
-  2. 在顶栏点「检查更新」，默认从 https://github.com/speedLucky/A-Studio/releases/latest 查询版本。
+  2. 在顶栏点「检查更新」，默认从 https://github.com/neur0udon/A-Studio/releases/latest 查询版本。
      确认「下载并安装」后才下载新版，无需登录 GitHub。平时不检查，不上传工程或设置。
      也可点「选更新目录…」指定包含 latest.json 和纯净 ZIP 的共享目录。点「GitHub」切回在线源。
      成功检查的来源会保存在本机。
@@ -164,6 +164,6 @@ HDD 自制曲包（可选）
   如果提示中附有错误日志路径，请在反馈前检查日志里是否包含个人文件路径。
 
 开源版
-  编辑器源码和对应版本的构建说明见 https://github.com/speedLucky/A-Studio
+  编辑器源码和对应版本的构建说明见 https://github.com/neur0udon/A-Studio
   自有代码采用 GPL-3.0-only。许可证全文和第三方声明见 Release\licenses。
   本版使用原创矢量键面和程序合成按键音。内置 B、T、G 是兼容旧工程用的最小测试模板。
